@@ -287,7 +287,6 @@ body.one .log div{white-space:normal;overflow:auto;max-height:calc(100vh - 340px
 <div><label>Pieces</label><div class="sws" id="sps"></div></div>
 <div><label>Background</label><div class="sws" id="sbg"></div></div>
 <div><label>Your own background</label><div class="row"><button class="btn" id="bgu">Upload image</button><button class="btn" id="bgr">Remove</button></div><input type="file" id="bgf" accept="image/*" hidden><label>Dim</label><input type="range" id="bgd" min="0" max="70" value="30" style="width:100%"></div>
-<div><label>Google client ID (turns on Google sign-in)</label><input id="gci" placeholder="xxxx.apps.googleusercontent.com" style="margin-top:8px;border:0;border-radius:14px;padding:10px 12px;background:rgba(0,0,0,.12);color:var(--ink);font:12px ui-monospace,monospace;width:100%"></div>
 <div><label>Animation speed</label><div class="seg" id="ssp"><button data-k="sp" data-v="0">Slow</button><button data-k="sp" data-v="1">Normal</button><button data-k="sp" data-v="2">Fast</button></div></div>
 <div class="tgs"><label class="tr">Animations<input type="checkbox" class="tg" data-t="an"></label><label class="tr">Move hints<input type="checkbox" class="tg" data-t="hn"></label><label class="tr">Highlight last move<input type="checkbox" class="tg" data-t="lm"></label><label class="tr">Coordinates<input type="checkbox" class="tg" data-t="co"></label><label class="tr">Wood grain texture<input type="checkbox" class="tg" data-t="tx"></label><label class="tr">Sound effects<input type="checkbox" class="tg" data-t="sn"></label><label class="tr">Auto-queen promotion<input type="checkbox" class="tg" data-t="aq"></label><label class="tr">Premoves<input type="checkbox" class="tg" data-t="pm"></label><label class="tr">Zen mode in games<input type="checkbox" class="tg" data-t="zn"></label><label class="tr">Stockfish for hints &amp; review<input type="checkbox" class="tg" data-t="sf"></label></div>
 <button class="btn pri" id="sd">Done</button></div></div>
@@ -781,7 +780,7 @@ function guestS(){let id=LS.g('chessGuest');if(!id){id='x'+rnd(10);LS.s('chessGu
 async function dbSync(){if(!DBH||PF.kind!='claude')return;try{const sn=await DBH.doc('data/users/'+PF.id.slice(2)+'/chess').get();if(sn.exists){const d=sn.data();if(d&&(d.w+d.l+d.d)>(PF.w+PF.l+PF.d)){PF.r=d.r||PF.r;PF.w=d.w;PF.l=d.l;PF.d=d.d;PF.g=d.g||PF.g;LS.s('chessPF:'+PF.id,{r:PF.r,w:PF.w,l:PF.l,d:PF.d,g:PF.g});homeUI()}}}catch(e){}}
 async function claudeIn(){if(!USR){toast('Not available here','r');return}try{const me=await USR.me(),id=await USR.id();if(!id){toast('Couldn\u2019t read your account','r');return}
  const s={kind:'claude',id:'c_'+id,name:String(me.name||'Player').slice(0,16),col:me.color||''};LS.s('chessAcct',s);loadPF(s);dbSync();toast('Signed in','y')}catch(e){toast('Sign-in failed','r')}}
-function googleIn(){const cid=String(LS.g('chessGid')||'').trim();if(!cid){toast('Add your Google client ID in Settings first','o');return}
+function googleIn(){const cid='1090085690993-bh9loo5vuqtr3607rds56p3m44n4070b.apps.googleusercontent.com';
  const go=()=>{google.accounts.id.initialize({client_id:cid,callback:r=>{try{const p=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));const s={kind:'google',id:'g'+p.sub,name:String(p.given_name||p.name||'Player').slice(0,16),col:'#4285f4'};LS.s('chessAcct',s);loadPF(s);toast('Signed in','y')}catch(e){toast('Sign-in failed','r')}}});google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large'})};
  if(window.google&&google.accounts)return go();
  const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.onload=go;sc.onerror=()=>toast('Google sign-in is blocked in this view','r');document.head.append(sc)}
@@ -811,7 +810,6 @@ $('#bgu').onclick=()=>$('#bgf').click();
 $('#bgr').onclick=()=>{try{localStorage.removeItem('chessBg')}catch(e){}setBg('')};
 $('#bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.82);try{localStorage.setItem('chessBg',u)}catch(x){toast('That image is too big','r');return}setBg(u)};im.src=r.result};r.readAsDataURL(f)};
 $('#bgd').oninput=e=>{cu.dim=+e.target.value;applyCu()};
-$('#gci').value=LS.g('chessGid')||'';$('#gci').oninput=e=>LS.s('chessGid',e.target.value.trim());
 try{setBg(localStorage.getItem('chessBg'))}catch(e){}
 loadPF(LS.g('chessAcct')||guestS());
 (window.claude&&claude.use?Promise.all([claude.use('user'),claude.use('db')]):Promise.resolve([null,null])).then(([u,d])=>{USR=u;DBH=d;homeUI();dbSync()}).catch(()=>{});
