@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simply Chess</title>
+<meta name="theme-color" content="#060910">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/game.css">
+</head><body data-screen="home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gw" x1="0" x2="1"><stop offset="0" stop-color="#b9a784"/><stop offset=".3" stop-color="#fffdf6"/><stop offset=".62" stop-color="#e7dbc0"/><stop offset="1" stop-color="#97855f"/></linearGradient>
+<linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#101013"/><stop offset=".3" stop-color="#666772"/><stop offset=".62" stop-color="#27272d"/><stop offset="1" stop-color="#060607"/></linearGradient>
+<symbol id="P"><path d="M28 90h44v-4c0-3-2-5-5-5H33c-3 0-5 2-5 5z"/><path d="M34 81c5-6 6-12 6-19h20c0 7 1 13 6 19z"/><ellipse cx="50" cy="62" rx="14" ry="4"/><circle cx="50" cy="46" r="12"/><path d="M42 43a9 9 0 0 1 7-7" fill="none" stroke="#fff" stroke-opacity=".5"/></symbol>
+<symbol id="R"><path d="M25 90h50v-5c0-3-2-6-5-6H30c-3 0-5 3-5 6z"/><path d="M33 79l3-33h28l3 33z"/><path d="M28 47h44l-2-6H30z"/><path d="M30 41V22h9v6h6v-6h10v6h6v-6h9v19z"/><path d="M41 52l-1 22M35 28v8" fill="none" stroke="#fff" stroke-opacity=".4"/></symbol>
+<symbol id="B"><path d="M25 90h50v-5c0-3-2-6-5-6H30c-3 0-5 3-5 6z"/><path d="M50 22c10 8 18 17 18 27 0 6-4 10-9 13 1 7 3 12 7 17H34c4-5 6-10 7-17-5-3-9-7-9-13 0-10 8-19 18-27z"/><ellipse cx="50" cy="64" rx="13" ry="3.5"/><circle cx="50" cy="16" r="5.5"/><path d="M44 34l11 12" fill="none" stroke-width="3.2"/><path d="M40 40c1-6 4-10 8-14" fill="none" stroke="#fff" stroke-opacity=".45"/></symbol>
+<symbol id="N"><path d="M25 90h50v-5c0-3-2-6-5-6H30c-3 0-5 3-5 6z"/><path d="M31 80c0-10 2-18 8-26-5 2-9 4-14 4-2 0-4-2-4-4 0-6 6-12 12-20 3-4 5-8 6-13l-2-9 9 6c3-2 6-3 9-3 15 0 24 13 24 34 0 9-2 17-5 29z"/><path d="M48 22c10 3 21 12 23 30M43 30c9 4 17 13 18 27" fill="none" stroke-opacity=".5"/><circle cx="41" cy="34" r="3" fill="#fff" fill-opacity=".75" stroke="none"/><circle cx="41" cy="34" r="1.5" fill="#000" stroke="none"/><circle cx="25" cy="52" r="1.6" fill="#000" stroke="none"/><path d="M26 44c2-4 5-8 9-11" fill="none" stroke="#fff" stroke-opacity=".45"/></symbol>
+<symbol id="Q"><path d="M25 90h50v-5c0-3-2-6-5-6H30c-3 0-5 3-5 6z"/><path d="M33 80c-3-12-7-24-11-38l7 14 7-28 7 24 7-30 7 30 7-24 7 28 7-14c-4 14-8 26-11 38z"/><path d="M33 70q17 5 34 0" fill="none"/><circle cx="22" cy="38" r="4"/><circle cx="36" cy="24" r="4"/><circle cx="50" cy="18" r="4.5"/><circle cx="64" cy="24" r="4"/><circle cx="78" cy="38" r="4"/><path d="M31 64l-5-14" fill="none" stroke="#fff" stroke-opacity=".4"/></symbol>
+<symbol id="K"><path d="M25 90h50v-5c0-3-2-6-5-6H30c-3 0-5 3-5 6z"/><path d="M33 80c-2-12-9-20-9-32 0-10 8-17 18-19h16c10 2 18 9 18 19 0 12-7 20-9 32z"/><path d="M47 6h6v7h7v6h-7v10h-6V19h-7v-6h7z"/><path d="M27 55q23 8 46 0M35 71q15 4 30 0" fill="none"/><path d="M32 48c1-6 5-11 11-14" fill="none" stroke="#fff" stroke-opacity=".4"/></symbol>
+</defs></svg>
+<header class="glass"><div class="brand"><svg viewBox="0 0 100 100"><use href="#N" fill="url(#gw)" stroke="#4b3b25" stroke-width="3"/></svg>Chess</div><div id="st"></div><button class="btn" id="hi">Hint</button><button class="btn" id="un">Undo</button><button class="btn" id="rg">Resign</button><button class="btn" id="rw" disabled>Review</button><button class="btn" id="on">Online</button><button class="btn" id="se">Settings</button><button class="btn" id="sh">Share</button><button class="btn" id="zn">Zen</button><button class="btn pri" id="nw">New game</button></header>
+<main class="stage">
+<section class="side" id="sw"><div class="tag glass" id="tw"></div><div class="frame glass"><div class="board" id="bw"></div></div></section>
+<section class="side" id="sb"><div class="tag glass" id="tb"></div><div class="frame glass"><div class="board" id="bb"></div></div></section>
+</main>
+<div class="log glass"><div id="mv"></div></div>
+<div class="ov show" id="ovh"><div class="card glass"><div class="pf"><div class="av" id="hav">G</div><div class="pi"><b id="hnm">Guest</b><small id="hrt"></small></div><button class="btn" id="hso" hidden>Sign out</button></div>
+<div id="hsi"></div>
+<div class="row"><button class="btn pri" id="hpl">Play</button><button class="btn" id="hpg">Past games</button><button class="btn" id="hst">Settings</button></div>
+<div id="hgl" hidden></div></div></div>
+<button class="btn" id="zx">Exit zen</button>
+<div class="ov" id="ovm"><div class="card glass"><h2>New game</h2>
+<div><label>Play as</label><div class="seg" data-k="s"><button class="on" data-v="w">White</button><button data-v="b">Black</button><button data-v="r">Random</button></div></div>
+<div><label>Opponent</label><div class="seg" data-k="o"><button class="on" data-v="ai">Computer</button><button data-v="fr">Friend</button><button data-v="on">Online</button></div></div>
+<div id="bdr" hidden><label>Boards</label><div class="seg" data-k="b"><button class="on" data-v="2">Two boards</button><button data-v="1">One board (flips)</button></div></div>
+<div><label>Variant</label><select id="vs"><option value="std">Standard</option><option value="960">Chess960</option><option value="koth">King of the Hill</option><option value="3c">Three-check</option><option value="atom">Atomic</option><option value="anti">Antichess</option><option value="horde">Horde</option><option value="race">Racing Kings</option><option value="sq">Secret Queen (vs Computer)</option></select><p id="vd" class="em"></p></div>
+<div id="dr"><label>Difficulty</label><div class="seg" data-k="l"><button data-v="1">Easy</button><button class="on" data-v="2">Medium</button><button data-v="3">Hard</button><button data-v="4">Expert</button></div></div>
+<div><label>Time per player</label><div class="seg" data-k="m"><button class="on" data-v="0">Off</button><button data-v="1">1m</button><button data-v="3">3m</button><button data-v="5">5m</button><button data-v="10">10m</button><button data-v="30">30m</button></div></div>
+<div><label>Increment</label><div class="seg" data-k="i"><button class="on" data-v="0">None</button><button data-v="2">+2s</button><button data-v="5">+5s</button><button data-v="10">+10s</button></div></div>
+<div id="onl" hidden><label>Your name</label><input id="nmi" maxlength="16" placeholder="Your name"><label>Lobbies</label><div id="lob"></div></div>
+<button class="btn pri" id="go">Start</button></div></div>
+<div class="ov" id="ovp"><div class="card glass"><h2>Promote pawn</h2><div class="pr" id="pr"></div></div></div>
+<div class="ov" id="ovr"><div class="card glass"><h2 id="rh"></h2><p id="rs"></p><div class="row"><button class="btn" id="rv">Review</button><button class="btn" id="rp">Copy PGN</button><button class="btn" id="ra2">Analyze</button><button class="btn pri" id="ra">Play again</button></div></div></div>
+<div id="ts" class="glass"></div><div id="cf"></div>
+<div class="ov" id="ovo"><div class="card glass"><h2>Play online</h2>
+
+<div><label>You play</label><div class="seg" data-k="s"><button class="on" data-v="w">White</button><button data-v="b">Black</button><button data-v="r">Random</button></div></div>
+<div><label>Time per player</label><div class="seg" data-k="m"><button class="on" data-v="0">Off</button><button data-v="3">3m</button><button data-v="5">5m</button><button data-v="10">10m</button></div></div>
+<div id="p2p"><label>Invite a friend (no account needed)</label><div class="row"><button class="btn pri" id="pc">Create room</button><button class="btn" id="pj">Join with code</button></div><div id="pbox" hidden></div></div>
+<div id="apb" hidden><label>Active players</label><div id="pl"></div><p id="ost"></p></div>
+<button class="btn pri" id="oc">Close</button></div></div>
+<div class="ov" id="ovc"><div class="card glass"><h2 id="ch"></h2><p id="cs"></p><div class="row"><button class="btn" id="cd">Decline</button><button class="btn pri" id="ca">Accept</button></div></div></div>
+<div class="ov" id="ovg"><div class="card glass"><h2>Share this game</h2><input id="gu" readonly><p id="gn"></p><div class="row"><button class="btn" id="gx">Close</button><button class="btn pri" id="gc">Copy link</button></div></div></div>
+<div class="ov" id="ovs"><div class="card glass"><h2>Customize</h2>
+<div><label>Board</label><div class="sws" id="sbt"></div></div>
+<div><label>Pieces</label><div class="sws" id="sps"></div></div>
+<div><label>Background</label><div class="sws" id="sbg"></div></div>
+<div><label>Your own background</label><div class="row"><button class="btn" id="bgu">Upload image</button><button class="btn" id="bgr">Remove</button></div><input type="file" id="bgf" accept="image/*" hidden><label>Dim</label><input type="range" id="bgd" min="0" max="70" value="30" style="width:100%"></div>
+<div><label>Animation speed</label><div class="seg" id="ssp"><button data-k="sp" data-v="0">Slow</button><button data-k="sp" data-v="1">Normal</button><button data-k="sp" data-v="2">Fast</button></div></div>
+<div class="tgs"><label class="tr">Animations<input type="checkbox" class="tg" data-t="an"></label><label class="tr">Move hints<input type="checkbox" class="tg" data-t="hn"></label><label class="tr">Highlight last move<input type="checkbox" class="tg" data-t="lm"></label><label class="tr">Coordinates<input type="checkbox" class="tg" data-t="co"></label><label class="tr">Wood grain texture<input type="checkbox" class="tg" data-t="tx"></label><label class="tr">Sound effects<input type="checkbox" class="tg" data-t="sn"></label><label class="tr">Auto-queen promotion<input type="checkbox" class="tg" data-t="aq"></label><label class="tr">Premoves<input type="checkbox" class="tg" data-t="pm"></label><label class="tr">Zen mode in games<input type="checkbox" class="tg" data-t="zn"></label><label class="tr">Stockfish for hints &amp; review<input type="checkbox" class="tg" data-t="sf"></label></div>
+<button class="btn pri" id="sd">Done</button></div></div>
+
+<!-- ===== Simply Chess shell (new). The original game markup above is unchanged. ===== -->
+<div id="bgx" aria-hidden="true"><div class="grid"></div><div class="vg"></div><div id="pts"></div></div>
+<nav id="nav" class="glass" aria-label="Main">
+<button class="nb" data-nav="home" aria-label="Simply Chess home"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#7fa6ff" stop-opacity=".55"/></linearGradient></defs><use href="#N" fill="url(#nbg)" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/></svg><span>Simply Chess</span></button>
+<div class="tabs">
+<button class="tab" data-nav="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg><span>Play</span></button>
+<button class="tab" data-nav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
+<button class="tab" data-nav="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
+<button class="tab" data-nav="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Profile</span></button>
+<button class="tab" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
+</div>
+<button class="chip" data-nav="account" aria-label="Account"><i id="chav">G</i><b id="chnm">Guest</b></button>
+</nav>
+
+<section class="scr" id="sc-home" aria-label="Home">
+<div class="hero">
+<div class="hero-t">
+<img class="rise" src="assets/icon.svg" alt="" width="68" height="68" style="border-radius:19px;box-shadow:0 12px 40px rgba(30,70,170,.45)">
+<h1 class="rise">Simply<br>Chess</h1>
+<p class="rise">Play. Think. Improve.</p>
+<div class="hero-a rise"><button class="btn pri" id="play-big" data-nav="play">Play</button><button class="btn" id="resume" hidden>Resume game</button></div>
+</div>
+<div class="kw px" style="--d:26" aria-hidden="true">
+<svg viewBox="-8 -4 116 108">
+<defs>
+<linearGradient id="kg1" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#eef5ff" stop-opacity=".8"/><stop offset=".45" stop-color="#8fb4ff" stop-opacity=".26"/><stop offset="1" stop-color="#3a5bbf" stop-opacity=".55"/></linearGradient>
+<linearGradient id="kg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#a9c6ff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+<filter id="kb" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="3.2"/></filter>
+<filter id="kf1" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="bl"/>
+<feSpecularLighting in="bl" surfaceScale="4" specularConstant="1.2" specularExponent="24" lighting-color="#ffffff" result="sp"><fePointLight id="kpl" x="28" y="6" z="46"/></feSpecularLighting>
+<feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b3"/><feOffset in="b3" dy="2.5" result="b4"/>
+<feFlood flood-color="#8fb6ff" flood-opacity=".28"/><feComposite in2="b4" operator="in" result="gl"/>
+<feMerge><feMergeNode in="gl"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sp2"/></feMerge>
+</filter>
+</defs>
+<ellipse cx="50" cy="96" rx="36" ry="5" fill="rgba(90,150,255,.4)" filter="url(#kb)"/>
+<use href="#N" fill="none" stroke="rgba(140,180,255,.35)" stroke-width=".6" style="transform:translate(calc(var(--mx)*7px),calc(var(--my)*6px))"/>
+<use href="#N" fill="url(#kg1)" stroke="rgba(255,255,255,.6)" stroke-width="1.1" stroke-linejoin="round" filter="url(#kf1)"/>
+<use href="#N" fill="none" stroke="url(#kg2)" stroke-width=".5" style="transform:translate(calc(var(--mx)*-5px),calc(var(--my)*-4px))"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="scr" id="sc-account" aria-label="Account"><div class="pgx narrow">
+<div class="ph"><button class="btn back" data-nav="back">‹ Back</button><h1>Account</h1></div>
+<div class="pnl glass"><div id="acct-elo"></div><div id="acct-slot"></div></div>
+<div class="pnl glass"><h3>How Elo works</h3><ul class="rules" id="acct-rules"></ul></div>
+<div class="pnl glass"><h3>Details</h3><div class="kv" id="acct-info"></div></div>
+</div></section>
+
+<section class="scr" id="sc-history" aria-label="Game history"><div class="pgx narrow">
+<div class="ph"><button class="btn back" data-nav="back">‹ Back</button><h1>Game history</h1></div>
+<div class="pnl glass"><div class="hl" id="hist-list"></div></div>
+</div></section>
+
+<section class="scr" id="sc-profile" aria-label="Profile overview"><div class="pgx" id="prof"></div></section>
+
+<button id="qsb" class="btn glass" aria-label="Quick settings" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Quick</span></button>
+<button id="qsz" class="btn glass" aria-label="Quick settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+<aside id="qs" class="glass" aria-label="Quick settings"></aside>
+
+<script src="js/app.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/shell.js"></script>
+</body></html>
